@@ -65,31 +65,48 @@ two running threads, thread one displays 'Hello from new thread' and the second 
 
 ### i. counting
 ````2.	public class Counting {````
+
 ````3.	  public static void main(String[] args) throws InterruptedException {````
+
 ````4.	    class Counter {````
+
 ````5.	      private int count = 0;````
+
 ````6.	      public void increment() { ++count; }````
+
 ````7.	      public int getCount() { return count; }````
 ````8.	    }````
+
 ````9.	    final Counter counter = new Counter();````
+
 ````10.	    class CountingThread extends Thread {````
+
 ````11.	      public void run() {````
+
 ````12.	        for(int x = 0; x < 10000; ++x)````
-````13.	          counter.increment(); //It is one instruction;````
+
+````13.	          counter.increment(); ````
 ````14.	        ````
-````15.	        //Fetch data, increment, store it back 3 step process````
-````16.	        //lost update problem?````
+````15.	       ````
+````16.	        ````
 ````17.	        //````
 ````18.	      }````
 ````19.	    }````
-````20.	    //Should increase in total 20 000````
-````21.	    //Two threads accesing the same data````
+````20.	    
+````21.	    
 ````22.	    CountingThread t1 = new CountingThread();````
+
 ````23.	    CountingThread t2 = new CountingThread();````
+
 ````24.	    t1.start(); t2.start();````
+
 ````25.	    t1.join(); t2.join();````
+
 ````26.	    System.out.println(counter.getCount());````
-````27.	  }28.	}````
+
+````27.	  }````
+
+````28.	}````
 two threads accessing the same data and incrementing it, counter is supposed to total 20,000 but counter remained less then 20,000 throughout the run of the application.
 
 ## Assignment:
@@ -98,6 +115,54 @@ Butcher Ch. 1, Butcher Ch. 2, Butcher Ch. 3-4
 
 # Week 2
 ## Threads and Locks
+
+### Dining Philosopher’s Problem
+
+	Philosopher thinks for a while, grab left chopstick, grabs right chopstick and eats for a while.
+	Possible deadlock when all of them grab left chopstick at the same time and wait forever for the right one.
+	Solution can be by dropping the left one after certain amount of time and synchronize both chopsticks, instead of first left then right.
+
+	### WordCount
+	For the case of this program, a Wikipedia dump has been downloaded of the size 34mb. file enwiki.xml
+
+	### WordCountConsumer
+
+	Reads 100000 pages and puts each page in the queue. Whenever the queue is full then it waits.
+	Time running:  19348ms
+
+	### WordCount Synchronized
+	Time running: 28000ms
+
+	### WordCount Concurrent
+	Using multiple cores.
+
+	1 counter: 19684ms
+
+	2 counters: 15304ms
+
+	3 counters: 14070ms
+
+	4 counters: 14114ms
+
+	5 counters: 13719ms
+
+	6 counters: 13854ms
+
+	7 counters: 13823ms
+
+	### WordCount Batch
+	Using local hashmap.
+
+	1 counter: 18982ms
+
+	2 counters: 13368ms
+
+	3 counters: 12426ms
+
+	4 counters: 12341ms
+
+	5 counters: 14304ms
+
 
 ## Assignment:
 Read Chapters
@@ -185,3 +250,5 @@ in class:
 started with examples on the functional programming ( lab on  https://aphyr.com/posts/306-clojure-from-the-ground-up-state)
 
 explained during the exercise : delay and promises, for promised with status pending, defer/@ on the promise can cause deadlock
+
+### Chosen Topic: **OpenCL** (Data Parallelism ch. 7)
