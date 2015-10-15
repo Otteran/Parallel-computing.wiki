@@ -1,5 +1,24 @@
 ## Logbook Distributed systems and Parallel-computing
 
+
+## Introduction
+This git repository / logbook contains part of assignments and exercises done during 7 weeks course in parallel computing.
+
+With more focus on OpenCL as the chosen topic to implement more functional programming language.
+
+## Pre-requisites
+(only if you want to run source codes in repository)
+
+OpenCL 1.1 (or greater)
+
+Xcode (Visual Studio if on Windows system)
+
+C99 compiler (we use gcc) with OpenMP support (used for timing the runs [optional])
+C++11 compiler (we use g++ or clang, also tested with Intel's icc)
+Need help setting up OpenCL? Check out https://www.khronos.org/message_boards/showthread.php/6670-Help-setting-up-OpenCL for information about setting up OpenCL on Linux for AMD (CPU, GPU, APU), Intel CPUs and NVIDIA GPUs.
+
+** 
+
 # Week 1
 ### introduction to parallel computing (concurrency models)
 
