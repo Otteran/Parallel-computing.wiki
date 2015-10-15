@@ -7,8 +7,10 @@ Welcome to the Parallel-computing wiki!
 The 7 models that was introduced:
 1. Threads and locks: the default choice for much concurrent software that has
 many well-understood problems and often underpins other models.
+
 2. Functional programming: increasingly prominent for many reasons, not the
 least of which is its excellent support for concurrency and parallelism.
+
 3. Identity/State: a particularly effective hybrid of imperative and functional
 programming (Clojure).
 4. Actor/Agent: a general-purpose concurrent programming model with wide
