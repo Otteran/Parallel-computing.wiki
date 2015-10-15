@@ -64,32 +64,32 @@ dynamics, stellar simulations or anything else that involves significant number 
 two running threads, thread one displays 'Hello from new thread' and the second thread displays 'Hello from main thread'. after running the application 10 times, the second thread display first before the main thread.
 
 ### i. counting
-2.	public class Counting {
-3.	  public static void main(String[] args) throws InterruptedException {
-4.	    class Counter {
-5.	      private int count = 0;
-6.	      public void increment() { ++count; }
-7.	      public int getCount() { return count; }
-8.	    }
-9.	    final Counter counter = new Counter();
-10.	    class CountingThread extends Thread {
-11.	      public void run() {
-12.	        for(int x = 0; x < 10000; ++x)
-13.	          counter.increment(); //It is one instruction;
-14.	        
-15.	        //Fetch data, increment, store it back 3 step process
-16.	        //lost update problem?
-17.	        //
-18.	      }
-19.	    }
-20.	    //Should increase in total 20 000
-21.	    //Two threads accesing the same data
-22.	    CountingThread t1 = new CountingThread();
-23.	    CountingThread t2 = new CountingThread();
-24.	    t1.start(); t2.start();
-25.	    t1.join(); t2.join();
-26.	    System.out.println(counter.getCount());
-27.	  }28.	}
+````2.	public class Counting {````
+````3.	  public static void main(String[] args) throws InterruptedException {````
+````4.	    class Counter {````
+````5.	      private int count = 0;````
+````6.	      public void increment() { ++count; }````
+````7.	      public int getCount() { return count; }````
+````8.	    }````
+````9.	    final Counter counter = new Counter();````
+````10.	    class CountingThread extends Thread {````
+````11.	      public void run() {````
+````12.	        for(int x = 0; x < 10000; ++x)````
+````13.	          counter.increment(); //It is one instruction;````
+````14.	        ````
+````15.	        //Fetch data, increment, store it back 3 step process````
+````16.	        //lost update problem?````
+````17.	        //````
+````18.	      }````
+````19.	    }````
+````20.	    //Should increase in total 20 000````
+````21.	    //Two threads accesing the same data````
+````22.	    CountingThread t1 = new CountingThread();````
+````23.	    CountingThread t2 = new CountingThread();````
+````24.	    t1.start(); t2.start();````
+````25.	    t1.join(); t2.join();````
+````26.	    System.out.println(counter.getCount());````
+````27.	  }28.	}````
 two threads accessing the same data and incrementing it, counter is supposed to total 20,000 but counter remained less then 20,000 throughout the run of the application.
 
 ## Assignment:
@@ -104,6 +104,20 @@ Butcher Ch. 1, Butcher Ch. 2, Butcher Ch. 3-4
 
 # Week 3
 ## Threads and Locks/ intro to functional programming
+````(def alphabet-length 26)````
+````(def letters (mapv (comp str char (partial + 65)) (range alphabet-length)))````
+
+````(defn random-string````
+    ````[length]````
+    ````(apply str (take length (repeatedly #(rand-nth letters)))))````
+
+````(defn random-string-list````
+    ````[list-length ssstring-length]````
+    ````(doall (take list-length (repeatedly (partial random-string string-length)))))````
+
+````(def names (random-string-list 20000 10000))````
+````(time (dorun (pmap clojure.string/lower-case names)))````
+
 
 Changing the amount of words of length 10k
 
@@ -146,7 +160,7 @@ Butcher Ch 5-7, Butcher Ch. 8
 
 ````(def rand-str-list [list-length str-length] (doall (take list-length (repeatedly (partial ran-string str-length)))))````
 
-parallelisation overhead [ time taken to get cores ready to perform  a task]
+> parallelisation overhead [ time taken to get cores ready to perform  a task]
 
 
 MapReduce
@@ -159,7 +173,10 @@ install cloudera with virtualbox
 # Week 5
 no class
 # Week 6
+## Lambda Architecture
+### Chosen Topic: **OpenCL**
 in class:
+
 started with examples on the functional programming ( lab on  https://aphyr.com/posts/306-clojure-from-the-ground-up-state)
 
 explained during the exercise : delay and promises, for promised with status pending, defer/@ on the promise can cause deadlock
