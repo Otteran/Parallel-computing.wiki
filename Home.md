@@ -244,7 +244,6 @@ Butcher Ch. 8
 no class
 # Week 6
 ## Lambda Architecture
-### Chosen Topic: **OpenCL** (Data Parallelism ch. 7)
 in class:
 
 started with examples on the functional programming ( lab on  https://aphyr.com/posts/306-clojure-from-the-ground-up-state)
