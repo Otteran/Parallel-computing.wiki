@@ -64,49 +64,49 @@ dynamics, stellar simulations or anything else that involves significant number 
 two running threads, thread one displays 'Hello from new thread' and the second thread displays 'Hello from main thread'. after running the application 10 times, the second thread display first before the main thread.
 
 ### i. counting
-````2.	public class Counting {````
+`2.	public class Counting {`
 
-````3.	  public static void main(String[] args) throws InterruptedException {````
+`3.	  public static void main(String[] args) throws InterruptedException {`
 
-````4.	    class Counter {````
+`4.	    class Counter {`
 
-````5.	      private int count = 0;````
+`5.	      private int count = 0;`
 
-````6.	      public void increment() { ++count; }````
+`6.	      public void increment() { ++count; }`
 
-````7.	      public int getCount() { return count; }````
-````8.	    }````
+`7.	      public int getCount() { return count; }`
+`8.	    }`
 
-````9.	    final Counter counter = new Counter();````
+`9.	    final Counter counter = new Counter();`
 
-````10.	    class CountingThread extends Thread {````
+`10.	    class CountingThread extends Thread {`
 
-````11.	      public void run() {````
+`11.	      public void run() {`
 
-````12.	        for(int x = 0; x < 10000; ++x)````
+`12.	        for(int x = 0; x < 10000; ++x)`
 
-````13.	          counter.increment(); ````
-````14.	        ````
-````15.	       ````
-````16.	        ````
-````17.	        //````
-````18.	      }````
-````19.	    }````
-````20.	    
-````21.	    
-````22.	    CountingThread t1 = new CountingThread();````
+`13.	          counter.increment(); `
+`14.	        `
+`15.	       `
+`16.	        `
+`17.	        //`
+`18.	      }`
+`19.	    }`
+`20.	    
+`21.	    
+`22.	    CountingThread t1 = new CountingThread();`
 
-````23.	    CountingThread t2 = new CountingThread();````
+`23.	    CountingThread t2 = new CountingThread();`
 
-````24.	    t1.start(); t2.start();````
+`24.	    t1.start(); t2.start();`
 
-````25.	    t1.join(); t2.join();````
+`25.	    t1.join(); t2.join();`
 
-````26.	    System.out.println(counter.getCount());````
+`26.	    System.out.println(counter.getCount());`
 
-````27.	  }````
+`27.	  }`
 
-````28.	}````
+`28.	}`
 two threads accessing the same data and incrementing it, counter is supposed to total 20,000 but counter remained less then 20,000 throughout the run of the application.
 
 ## Assignment:
