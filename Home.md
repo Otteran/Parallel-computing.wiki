@@ -5,6 +5,7 @@ Welcome to the Parallel-computing wiki!
 
 ## 7 Concurrency models
 The 7 models that was introduced:
+
 1. Threads and locks: the default choice for much concurrent software that has
 many well-understood problems and often underpins other models.
 
@@ -20,14 +21,145 @@ puts emphasis on the channels used for communication.
 6. Data parallelism: the GPU speeds up graphics processing, but it can used on
 a much wider range of tasks: finite element analysis, computational fluid
 dynamics, stellar simulations or anything else that involves significant number crunching,
-7. The Lambda Architecture: combines the strengths of MapReduce and 
+7. The Lambda Architecture: combines the strengths of MapReduce and stream processing to solve Big Data problems.
 
+### introduction to threads
+(examples code and exercises/assignment done)
+``1.	package com.paulbutcher;``
+
+``2.	public class HelloWorld ``
+
+``3.	{``
+
+``4.	  public static void main(String[] args) throws InterruptedException ``
+
+``5.	  {``
+
+``6.	    Thread myThread = new Thread() ``
+
+``7.	    {``
+
+``8.	        public void run() ``
+
+``9.	        {``
+
+``10.	          System.out.println("Hello from new thread");``
+
+``11.	        }``
+
+``12.	      };``
+``13.		  ``
+
+``14.	    myThread.start();``
+
+``15.	    Thread.yield();``
+
+``19.	    System.out.println("Hello from main thread");``
+
+``20.	    myThread.join();``
+
+``21.	  }``
+``22.	}``
+
+two running threads, thread one displays 'Hello from new thread' and the second thread displays 'Hello from main thread'. after running the application 10 times, the second thread display first before the main thread.
+
+### i. counting
+2.	public class Counting {
+3.	  public static void main(String[] args) throws InterruptedException {
+4.	    class Counter {
+5.	      private int count = 0;
+6.	      public void increment() { ++count; }
+7.	      public int getCount() { return count; }
+8.	    }
+9.	    final Counter counter = new Counter();
+10.	    class CountingThread extends Thread {
+11.	      public void run() {
+12.	        for(int x = 0; x < 10000; ++x)
+13.	          counter.increment(); //It is one instruction;
+14.	        
+15.	        //Fetch data, increment, store it back 3 step process
+16.	        //lost update problem?
+17.	        //
+18.	      }
+19.	    }
+20.	    //Should increase in total 20 000
+21.	    //Two threads accesing the same data
+22.	    CountingThread t1 = new CountingThread();
+23.	    CountingThread t2 = new CountingThread();
+24.	    t1.start(); t2.start();
+25.	    t1.join(); t2.join();
+26.	    System.out.println(counter.getCount());
+27.	  }28.	}
+two threads accessing the same data and incrementing it, counter is supposed to total 20,000 but counter remained less then 20,000 throughout the run of the application.
+
+## Assignment:
+ii. 
 # Week 2
+## Threads and Locks
+
+## Assignment:
+Read Chapters
+Butcher Ch. 1, Butcher Ch. 2, Butcher Ch. 3-4
+
 
 # Week 3
+## Threads and Locks/ intro to functional programming
+
+Changing the amount of words of length 10k
+
+20k	10k	1107ms
+
+10k	10k	513ms
+
+5k	10k	303ms
+
+Changing the size of the 20k of words
+
+20k	10k	1159ms
+
+20k	5k	556ms
+
+20k	1k	171ms
+
+
+Setup Leiningen
+## Assignment:
+lab 4-5 from Clojure from the ground up https://aphyr.com/tags/clojure-from-the-ground-up
+Labs
+
+Read Chapters
+Butcher Ch 5-7, Butcher Ch. 8
 
 # Week 4
+## Functional Programming / Concurrency and parallelism
+# in class :
+### Exercises done in class
+````(def letters (mapv (comp str char (partial + 65))(range alpha-length)))````
+
+````map f seq //maps a function to the sequence````
+
+````(map inc [1 2 3 4 5])````
+
+````(def ran-string [length] (apply str (take length (repeatedly #(rand-nth letters)))))````
+
+````(take 5 (repeatedly #(rand-nth letters)))````
+
+````(def rand-str-list [list-length str-length] (doall (take list-length (repeatedly (partial ran-string str-length)))))````
+
+parallelisation overhead [ time taken to get cores ready to perform  a task]
+
+
+MapReduce
+````(reduce + [1 2 3])````
+
+## Assignments:
+lab 7 from Clojure from the ground up https://aphyr.com/tags/clojure-from-the-ground-up 
+install cloudera with virtualbox
 
 # Week 5
-
+no class
 # Week 6
+in class:
+started with examples on the functional programming ( lab on  https://aphyr.com/posts/306-clojure-from-the-ground-up-state)
+
+explained during the exercise : delay and promises, for promised with status pending, defer/@ on the promise can cause deadlock
