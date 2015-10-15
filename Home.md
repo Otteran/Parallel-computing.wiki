@@ -1,4 +1,4 @@
-Welcome to the Parallel-computing wiki!
+## Logbook Distributed systems and Parallel-computing
 
 # Week 1
 ### introduction to parallel computing (concurrency models)
@@ -93,7 +93,9 @@ two running threads, thread one displays 'Hello from new thread' and the second 
 two threads accessing the same data and incrementing it, counter is supposed to total 20,000 but counter remained less then 20,000 throughout the run of the application.
 
 ## Assignment:
-ii. 
+Reading Chapters
+Butcher Ch. 1, Butcher Ch. 2, Butcher Ch. 3-4
+
 # Week 2
 ## Threads and Locks
 
@@ -142,7 +144,7 @@ lab 4-5 from Clojure from the ground up https://aphyr.com/tags/clojure-from-the-
 Labs
 
 Read Chapters
-Butcher Ch 5-7, Butcher Ch. 8
+Meier, Ch 1-3, Butcher Ch 5-7, Butcher Ch. 8
 
 # Week 4
 ## Functional Programming / Concurrency and parallelism
@@ -170,11 +172,14 @@ MapReduce
 lab 7 from Clojure from the ground up https://aphyr.com/tags/clojure-from-the-ground-up 
 install cloudera with virtualbox
 
+Read Chapters
+Butcher Ch. 8
+
 # Week 5
 no class
 # Week 6
 ## Lambda Architecture
-### Chosen Topic: **OpenCL**
+### Chosen Topic: **OpenCL** (Data Parallelism ch. 7)
 in class:
 
 started with examples on the functional programming ( lab on  https://aphyr.com/posts/306-clojure-from-the-ground-up-state)
